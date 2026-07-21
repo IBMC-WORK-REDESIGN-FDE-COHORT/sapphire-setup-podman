@@ -1,0 +1,82 @@
+[
+  {
+    "name": "health.metrics.activity",
+    "partitions": 2,
+    "replication_factor": 1,
+    "config": {
+      "retention.ms": "604800000",
+      "cleanup.policy": "delete",
+      "compression.type": "snappy"
+    }
+  },
+  {
+    "name": "health.metrics.heartrate",
+    "partitions": 2,
+    "replication_factor": 1,
+    "config": {
+      "retention.ms": "604800000",
+      "cleanup.policy": "delete",
+      "compression.type": "snappy"
+    }
+  },
+  {
+    "name": "health.metrics.sleep",
+    "partitions": 2,
+    "replication_factor": 1,
+    "config": {
+      "retention.ms": "604800000",
+      "cleanup.policy": "delete",
+      "compression.type": "snappy"
+    }
+  },
+  {
+    "name": "health.metrics.bloodpressure",
+    "partitions": 2,
+    "replication_factor": 1,
+    "config": {
+      "retention.ms": "604800000",
+      "cleanup.policy": "delete",
+      "compression.type": "snappy"
+    }
+  },
+  {
+    "name": "health.metrics.glucose",
+    "partitions": 2,
+    "replication_factor": 1,
+    "config": {
+      "retention.ms": "604800000",
+      "cleanup.policy": "delete",
+      "compression.type": "snappy"
+    }
+  },
+  {
+    "name": "health.metrics.spo2",
+    "partitions": 2,
+    "replication_factor": 1,
+    "config": {
+      "retention.ms": "604800000",
+      "cleanup.policy": "delete",
+      "compression.type": "snappy"
+    }
+  },
+  {
+    "name": "health.metrics.workout",
+    "partitions": 2,
+    "replication_factor": 1,
+    "config": {
+      "retention.ms": "604800000",
+      "cleanup.policy": "delete",
+      "compression.type": "snappy"
+    }
+  },
+  {
+    "name": "health.metrics.activity.alerts",
+    "partitions": 2,
+    "replication_factor": 1,
+    "config": {
+      "retention.ms": "604800000",
+      "cleanup.policy": "delete",
+      "compression.type": "snappy"
+    }
+  }
+]

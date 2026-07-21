@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+
+ k6-bootstrap:
+    image: grafana/k6:latest
+    container_name: k6-bootstrap
+    depends_on:
+      file-writer-server:
+        condition: service_started
+    
+    volumes:
+      - ./config/bootstrap-data-init/bootstrap-metrics.js:/config/bootstrap-metrics.js:Z
+    environment:
+      - KEYCLOAK_URL=${KEYCLOAK_URL:-http://keycloak:8080/realms/saphhire-ui/protocol/openid-connect/token}
+      - KEYCLOAK_CLIENT_ID=${KEYCLOAK_CLIENT_ID:-ingestion-api}
+      - KEYCLOAK_CLIENT_SECRET=${KEYCLOAK_CLIENT_SECRET:-Axi3HiHRkBdHLMFilaOVFvtJruYa5T0a}
+      - API_URL=${API_URL:-http://sapphire-event-ingestion-api:8000/v1/metrics/ingest}
+      - FILE_WRITER_URL=${FILE_WRITER_URL:-http://file-writer-server:3001/save}
+      - ROOT_PATH=/app/document-repo
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        k6 run /config/bootstrap-metrics.js
+    
+    networks:
+      - sapphire-fitconnect-network
+
+ file-writer-server:
+    image: node:18-alpine
+    container_name: k6-file-writer
+    working_dir: /app
+    volumes:
+      - ./config/bootstrap-data-init/file-writer-server.js:/app/file-writer-server.js:Z
+      - ./request-jsons:/app/request-jsons:Z
+    ports:
+      - "3001:3001"
+    command: node file-writer-server.js
+    networks:
+      - sapphire-fitconnect-network
+
+networks:
+  sapphire-fitconnect-network:
+    external: true

@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+
+  kafka-connect-init:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: kafka-connect-init
+    depends_on:
+      kafka-connect:
+        condition: service_healthy
+    volumes:
+      - ./config/kafka-connect:/config:Z
+    entrypoint: ["/bin/bash"]
+    command: ["/config/deploy-connector.sh"]
+    networks:
+      - sapphire-fitconnect-network
+    restart: "no"
+
+  kafka-connect:
+    image: confluentinc/cp-kafka-connect:7.6.0
+    container_name: kafka-connect
+    restart: unless-stopped
+    env_file:
+      - ./config/kafka-connect.env
+    volumes:
+      - kafka-connect-plugins:/usr/share/confluent-hub-components
+    ports:
+      - "8083:8083"
+    networks:
+      - sapphire-fitconnect-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    command:
+      - bash
+      - -c
+      - |
+        echo "=== Installing JDBC Connector ==="
+        if [ ! -d "/usr/share/confluent-hub-components/confluentinc-kafka-connect-jdbc" ]; then
+          echo "Installing JDBC connector..."
+          confluent-hub install --no-prompt confluentinc/kafka-connect-jdbc:10.7.4
+          echo "JDBC connector installed successfully"
+        else
+          echo "JDBC connector already installed, skipping..."
+        fi
+        echo "=== Starting Kafka Connect ==="
+        /etc/confluent/docker/run
+
+networks:
+  sapphire-fitconnect-network:
+    external: true
+
+volumes:
+  kafka-connect-plugins:
+    driver: local

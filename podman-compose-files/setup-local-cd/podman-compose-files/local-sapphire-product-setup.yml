@@ -1,0 +1,92 @@
+version: "3.8"
+
+services:
+
+  sapphire-fitconnect:
+    image: localhost:5001/sapphire:1.0.0
+    container_name: sapphire-fitconnect
+    restart: unless-stopped
+    env_file:
+      - ./config/sapphire.env
+    volumes:
+      - ./config/sapphire-ui-init:/app/sapphire-ui-init:Z
+    ports:
+      - "5173:5173"
+    networks:
+      - sapphire-fitconnect-network
+    entrypoint: ["/bin/sh"]
+    command: ["/app/sapphire-ui-init/inject-env.sh"]
+
+  
+  sapphire-bff-api:
+    image: localhost:5001/sapphire-bff-api:1.0.0
+    container_name: sapphire-bff-api
+    restart: unless-stopped
+    env_file:
+      - ./config/bff-api.env
+    ports:
+      - "4000:4000"
+    networks:
+      - sapphire-fitconnect-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:4000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  
+  sapphire-wellness-partner-service:
+    image: localhost:5001/sapphire-wellness-partner-service:1.0.0
+    container_name: sapphire-wellness-partner-service
+    env_file:
+      - ./config/partner-api.env
+    ports:
+      - "8085:8085"
+    networks:
+      - sapphire-fitconnect-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8085/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  sapphire-event-ingestion-api:
+    image: localhost:5001/sapphire-event-ingestion-api:1.0.0
+    container_name: sapphire-event-ingestion-api
+    restart: unless-stopped
+    env_file:
+      - ./config/ingestion-api.env
+    ports:
+      - "8000:8000"
+    networks:
+      - sapphire-fitconnect-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  sapphire-charting-api:
+    image: localhost:5001/sapphire-charting-api:1.0.0
+    container_name: sapphire-charting-api
+    restart: unless-stopped
+    env_file:
+      - ./config/charting-api.env
+    ports:
+      - "8089:8089"
+    networks:
+      - sapphire-fitconnect-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8089/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  sapphire-fitconnect-network:
+    external: true

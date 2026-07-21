@@ -1,0 +1,42 @@
+version: "3.8"
+
+services:
+
+ 
+
+  temporal:
+    image: temporalio/auto-setup:1.28.4
+    container_name: temporal
+    restart: unless-stopped
+    ports:
+      - "7233:7233"
+    env_file:
+      - ./config/temporal.env
+    environment:
+      - DB=postgres12
+    networks:
+      - sapphire-fitconnect-network
+      
+
+
+  temporal-ui:
+    image: temporalio/ui:2.48.3
+    container_name: temporal-ui
+    restart: unless-stopped
+    ports:
+      - "8070:8080"
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_UI_DEFAULT_NAMESPACE: sapphire-dev
+    depends_on:
+      temporal:
+        condition: service_healthy
+    networks:
+      - sapphire-fitconnect-network
+
+
+ 
+
+networks:
+  sapphire-fitconnect-network:
+    external: true

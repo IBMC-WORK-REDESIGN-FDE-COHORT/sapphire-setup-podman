@@ -1,0 +1,29 @@
+# Shell scripts - always use LF
+*.sh text eol=lf
+
+# PowerShell scripts - use CRLF (Windows)
+*.ps1 text eol=crlf
+
+# Config files - use LF
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.env text eol=lf
+
+# Documentation - use LF
+*.md text eol=lf
+
+# Git files - use LF
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+# Source files - use LF
+*.js text eol=lf
+*.ts text eol=lf
+*.py text eol=lf
+
+# Binary files
+*.jar binary
+*.png binary
+*.jpg binary
+*.gif binary

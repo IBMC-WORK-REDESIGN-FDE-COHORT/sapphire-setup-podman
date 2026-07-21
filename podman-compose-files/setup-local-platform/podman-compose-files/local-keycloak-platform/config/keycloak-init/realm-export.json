@@ -1,0 +1,468 @@
+{
+  "realm": "saphhire-ui",
+  "enabled": true,
+  "displayName": "Realm for Sapphire",
+  "displayNameHtml": "<div class=\"kc-logo-text\"><span>Sapphire</span></div>",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "rememberMe": true,
+  "verifyEmail": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 5,
+  "defaultRole": {
+    "name": "default-roles-saphhire-ui",
+    "description": "${role_default-roles}",
+    "composite": true,
+    "clientRole": false
+  },
+  "requiredCredentials": ["password"],
+  "clients": [
+    {
+      "clientId": "sapphire-ui",
+      "name": "For OIDC flow to sapphire UI",
+      "description": "",
+      "rootUrl": "http://localhost:5173",
+      "adminUrl": "",
+      "baseUrl": "",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://localhost:5173/api/auth/callback",
+        "http://localhost:5173/dashboard",
+        "http://localhost:5173/callback",
+		    "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "+",
+        "http://localhost:5173/"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "access.token.lifespan": "7200",
+        "post.logout.redirect.uris": "+",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "use.refresh.tokens": "true",
+        "oidc.ciba.grant.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "client_credentials.use_refresh_token": "false",
+        "acr.loa.map": "{}",
+        "require.pushed.authorization.requests": "false",
+        "tls.client.certificate.bound.access.tokens": "false",
+        "display.on.consent.screen": "false",
+        "pkce.code.challenge.method": "S256",
+        "token.response.type.bearer.lower-case": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "clientId": "ingestion-api",
+      "name": "Ingestion API Client",
+      "description": "Ingestion API Client",
+      "rootUrl": "",
+      "adminUrl": "",
+      "baseUrl": "",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "Axi3HiHRkBdHLMFilaOVFvtJruYa5T0a",
+      "redirectUris": [
+        "/*"
+      ],
+      "webOrigins": [
+        "/*"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "oidc.ciba.grant.enabled": "false",
+        "client.secret.creation.time": "1769603925",
+        "backchannel.logout.session.required": "true",
+        "display.on.consent.screen": "false",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "jwt.credential.certificate": "MIICqTCCAZECBgGcBJ3HJDANBgkqhkiG9w0BAQsFADAYMRYwFAYDVQQDDA1pbmdlc3Rpb24tYXBpMB4XDTI2MDEyODEyMzc1NFoXDTM2MDEyODEyMzkzNFowGDEWMBQGA1UEAwwNaW5nZXN0aW9uLWFwaTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKj+IodMVuuewZboVCaEheB+bmlV+TET/PlnW74avVpRHoE/x2LBGobP1Z4CM2lwveQLmvm6hAuKJCUUB+PI0vK5qSp+7/sl8KmG1x30UF4sDzI+J637fJc/39qHuzZ2/oLFo21z6LpG/2KDu3ws09f49CxW8+Vgu6S2zbyL+VNbuIn+SoPd8fhZymAtloRHjzCGOP3oujOKoafamuhYRjOvy2+Og7qFT1J65V11VHl+rOqJE3zxHFuoo7TkvqvG8yEG+CvW7Ene118aGVk8SzshjxZRak3Q2RwKwknBpdf7IV++FMmtShU09sTN7QO2oPxiAIs83G8ZIo/Ed63TnCsCAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAObkyObIei/nbXeGTKx4AEBvceoD1gTzHQbcmyT37+Iq62cHv9KiEnQuIblYGnXHbg40PyRC3IgqkL+mkEddMkUKYugkqzkgvV5fWgy6BXrPvphAF4ruUTnHOHhaiimNuEcnoALYVbZOS+ch4j8n0H/maKfJbCynJM7635Nn1CNO7ySaw2o8HlQRloxNxU4bns8z9SKTd8tw46PWObrMO2sDcAp5+XNquSB7+wnm95AymTNGi7ymxDz8LqMM83HQimUGojVFSn4HrodZLruK6z9+dakaUjUmfgbJtxSCLsRnRKtgRHuvzTt4eWnMrMKxhogEhWDLQVMSGPVYTNjlTRw=="
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "protocolMappers": [
+        {
+          "name": "Client Host",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "clientHost",
+            "introspection.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "clientHost",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "Client IP Address",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "clientAddress",
+            "introspection.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "clientAddress",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "Client ID",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "client_id",
+            "introspection.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "client_id",
+            "jsonType.label": "String"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "5c0b1859-1bd1-4a34-979f-a5f352d3ac4b",
+      "clientId": "charting-api",
+      "name": "Sapphire Charting API",
+      "description": "This Client credential grants are for charting api.",
+      "rootUrl": "",
+      "adminUrl": "",
+      "baseUrl": "",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "OSiucf5IatqWXh0ldecBOcskHTP8ljBq",
+      "redirectUris": [
+        "/*"
+      ],
+      "webOrigins": [
+        "/*"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "oidc.ciba.grant.enabled": "false",
+        "client.secret.creation.time": "1770620996",
+        "backchannel.logout.session.required": "true",
+        "display.on.consent.screen": "false",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "jwt.credential.certificate": "MIICpzCCAY8CBgGcQUwC7TANBgkqhkiG9w0BAQsFADAXMRUwEwYDVQQDDAxjaGFydGluZy1hcGkwHhcNMjYwMjA5MDcyNTI2WhcNMzYwMjA5MDcyNzA2WjAXMRUwEwYDVQQDDAxjaGFydGluZy1hcGkwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCW7psai7uZs5aCGEPpE/B1B0DXbZ2VujnHccjAoQ/gdb4/s6Q1qcKNcfRXAp3Iw9BB5tgTBpFfpk92q0Ktb1fAN/D7GME2E6iAv3FRoRKeSvP/jBJ7bDaSxdVqIzpsoTSxAm+RXaB6/XyUt0TrtMo2QQeTF4beto8zCfCY8KSqP3M1gozca15AMmVflU52hw0G4Lap/u9Y4erzPnmS3/iOu//N8NU5I3fSONSTrPfIjMNHQ47o9MB7Guix44v9W06GbE1miVykH1g8vJ1LEXqzLMJbxaNLW99gxwpuruP/I/Y9xEHBhPnUJZevnQ73QFkQCNyt90df1/fUBr7mn3CBAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAFv74heH1WX6w4ncHZnnpyEzIaXyQ3Cfo2VZ6UzP8mdotVsXcO0kdC4cQQb0Vl96f/Q4AEKe8Ym6nSJqMkP5qNbxm190sY9No0jG/ByNDBY8JMxCKCebLPWShZsu2AfZrMQDopgKnZYVPbIIseeoFJ1fC3bmnmetA6bES0Py70y8QOrpx6kcGURC4kwwNZ49d/1TxMJr18zryvapB/64gHz2FyOmWJl5aMzLRmrrZvNnVGMRsrKx7dAW2ULFYQix2qaXENXZLiiBUezFQJUWceTNnt86BUesuTNEH5lx5az3LhMGp61f0Ni1E/NB1EbMg5tPKu02EUMflV6+ZdQghs8="
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "protocolMappers": [
+        {
+          "id": "320ab4db-8626-4e50-9040-7514a9a38e72",
+          "name": "Client Host",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "clientHost",
+            "introspection.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "clientHost",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "ded6871e-2d28-432f-86fa-090c31fdc6c6",
+          "name": "Client IP Address",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "clientAddress",
+            "introspection.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "clientAddress",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "id": "86abdc57-6595-46c6-997a-c6d0372dd324",
+          "name": "Client ID",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "client_id",
+            "introspection.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "client_id",
+            "jsonType.label": "String"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    }
+  ],
+  
+  "users": [
+    {
+      "username": "sarah.johnson@sapphirewellness.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Sarah",
+      "lastName": "Johnson",
+      "email": "sarah.johnson@sapphirewellness.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sarah123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "michael.davis@sapphirewellness.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Michael",
+      "lastName": "Davis",
+      "email": "michael.davis@sapphirewellness.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "michael123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "sarah.chen@sapphirewellness.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Sarah",
+      "lastName": "Chen",
+      "email": "sarah.chen@sapphirewellness.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sarah123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "marcus.johnson@sapphirewellness.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Marcus",
+      "lastName": "Johnson",
+      "email": "marcus.johnson@sapphirewellness.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "marcus123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "elena.rodriguez@sapphirewellness.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Elena",
+      "lastName": "Rodriguez",
+      "email": "elena.rodriguez@sapphirewellness.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "marcus123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "david.kim@sapphirewellness.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "David",
+      "lastName": "Kim",
+      "email": "david.kim@sapphirewellness.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "david123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "maya.patel@sapphirewellness.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Maya",
+      "lastName": "Patel",
+      "email": "maya.patel@sapphirewellness.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "maya123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "margaret.thompson@sapphirewellness.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Margaret",
+      "lastName": "Thompson",
+      "email": "margaret.thompson@sapphirewellness.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "margaret123",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "createdTimestamp": 1769604281492,
+      "username": "service-account-ingestion-api",
+      "enabled": true,
+      "totp": false,
+      "emailVerified": false,
+      "serviceAccountClientId": "ingestion-api",
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-saphhire-ui"
+      ],
+      "notBefore": 0,
+      "groups": []
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "User role",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "admin",
+        "description": "Administrator role",
+        "composite": false,
+        "clientRole": false
+      },
+      {
+        "name": "manager",
+        "description": "Manager role",
+        "composite": false,
+        "clientRole": false
+      }
+    ]
+  },
+  "scopeMappings": [],
+  "clientScopeMappings": {},
+  "defaultDefaultClientScopes": [
+    "role_list",
+    "profile",
+    "email"
+  ],
+  "defaultOptionalClientScopes": [
+    "address",
+    "phone",
+    "offline_access",
+    "microprofile-jwt"
+  ]
+}
